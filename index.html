@@ -108,6 +108,46 @@ footer {
     margin-top: 35px;
 }
 
+#tema {
+    margin-bottom: 18px;
+}
+
+/* MODO ESCURO */
+
+body.dark {
+    background: #151a17;
+    color: white;
+}
+
+body.dark .aviso {
+    background: #26332b;
+    color: white;
+}
+
+body.dark .aviso h3 {
+    color: #65d995;
+}
+
+body.dark input {
+    background: #26332b;
+    color: white;
+    border-color: #555;
+}
+
+body.dark input::placeholder {
+    color: #ccc;
+}
+
+body.dark #mensagem {
+    color: white;
+}
+
+body.dark .data {
+    color: #ccc;
+}
+
+/* AJUSTE PARA CELULARES */
+
 @media (max-width: 480px) {
     .filtros button {
         flex: 1 1 40%;
@@ -126,6 +166,10 @@ footer {
 <main>
 
     <h2>Avisos e comunicados</h2>
+
+    <button id="tema" onclick="alternarTema()">
+        🌙 Ativar modo escuro
+    </button>
 
     <input
         type="text"
@@ -234,6 +278,16 @@ function filtrar(categoria, botao) {
     botao.classList.add("ativo");
 
     mostrarAvisos();
+}
+
+function alternarTema() {
+
+    document.body.classList.toggle("dark");
+
+    const escuro = document.body.classList.contains("dark");
+
+    document.getElementById("tema").textContent =
+        escuro ? "☀️ Ativar modo claro" : "🌙 Ativar modo escuro";
 }
 
 document.getElementById("pesquisa")
