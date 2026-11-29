@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mural IF Goiano</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5f2;
+    color: #26332a;
+}
+
+header {
+    background: #087b3c;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    border-bottom: 5px solid #c72d35;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+}
+
+main {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #087b3c;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover,
+button.ativo {
+    background: #c72d35;
+}
+
+.aviso {
+    background: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    border-left: 5px solid #087b3c;
+    box-shadow: 0 2px 6px #00000012;
+}
+
+.aviso h3 {
+    margin-top: 0;
+    color: #087b3c;
+}
+
+.categoria {
+    color: #c72d35;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.data {
+    color: #777;
+    font-size: 13px;
+}
+
+#mensagem {
+    text-align: center;
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #087b3c;
+    color: white;
+    margin-top: 35px;
+}
+
+@media (max-width: 480px) {
+    .filtros button {
+        flex: 1 1 40%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mural IF Goiano</h1>
+    <p>Informações e avisos do nosso campus</p>
+</header>
+
+<main>
+
+    <h2>Avisos e comunicados</h2>
+
+    <input
+        type="text"
+        id="pesquisa"
+        placeholder="Pesquisar avisos..."
+    >
+
+    <div class="filtros">
+        <button class="ativo" onclick="filtrar('Todos', this)">Todos</button>
+        <button onclick="filtrar('Acadêmico', this)">Acadêmico</button>
+        <button onclick="filtrar('Eventos', this)">Eventos</button>
+        <button onclick="filtrar('Geral', this)">Geral</button>
+    </div>
+
+    <div id="listaAvisos"></div>
+    <p id="mensagem"></p>
+
+</main>
+
+<footer>
+    Mural IF Goiano - Projeto acadêmico
+</footer>
+
+<script>
+
+const avisos = [
+    {
+        titulo: "Organização do semestre",
+        categoria: "Acadêmico",
+        data: "28/11/2026",
+        descricao: "Fique atento aos prazos e às atividades acadêmicas do semestre."
+    },
+    {
+        titulo: "Atividades escolares",
+        categoria: "Acadêmico",
+        data: "28/11/2026",
+        descricao: "Organize suas atividades e acompanhe as datas de entrega."
+    },
+    {
+        titulo: "Eventos no campus",
+        categoria: "Eventos",
+        data: "28/11/2026",
+        descricao: "Acompanhe a programação de eventos e atividades estudantis."
+    },
+    {
+        titulo: "Informações gerais",
+        categoria: "Geral",
+        data: "28/11/2026",
+        descricao: "Consulte os comunicados e informações importantes do campus."
+    },
+    {
+        titulo: "Participação dos estudantes",
+        categoria: "Eventos",
+        data: "28/11/2026",
+        descricao: "Fique atento às oportunidades de participação nas atividades."
+    }
+];
+
+let categoriaAtual = "Todos";
+
+function mostrarAvisos() {
+
+    const lista = document.getElementById("listaAvisos");
+    const mensagem = document.getElementById("mensagem");
+    const busca = document.getElementById("pesquisa").value.toLowerCase();
+
+    lista.innerHTML = "";
+
+    const filtrados = avisos.filter(aviso => {
+
+        const correspondeCategoria =
+            categoriaAtual === "Todos" ||
+            aviso.categoria === categoriaAtual;
+
+        const correspondeBusca =
+            aviso.titulo.toLowerCase().includes(busca) ||
+            aviso.descricao.toLowerCase().includes(busca);
+
+        return correspondeCategoria && correspondeBusca;
+    });
+
+    filtrados.forEach(aviso => {
+
+        lista.innerHTML += `
+            <div class="aviso">
+                <h3>${aviso.titulo}</h3>
+                <p class="categoria">${aviso.categoria}</p>
+                <p>${aviso.descricao}</p>
+                <p class="data">Publicado em: ${aviso.data}</p>
+            </div>
+        `;
+    });
+
+    mensagem.textContent = filtrados.length === 0
+        ? "Nenhum aviso encontrado."
+        : "";
+}
+
+function filtrar(categoria, botao) {
+
+    categoriaAtual = categoria;
+
+    document.querySelectorAll(".filtros button")
+        .forEach(b => b.classList.remove("ativo"));
+
+    botao.classList.add("ativo");
+
+    mostrarAvisos();
+}
+
+document.getElementById("pesquisa")
+    .addEventListener("input", mostrarAvisos);
+
+mostrarAvisos();
+
+</script>
+
+</body>
+</html>
